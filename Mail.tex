@@ -1,0 +1,526 @@
+% Cheat Sheet for lecture "Physical Chemistry" at ETH Zurich (FS 2011)
+% Author: Andreas Schiller (andrschi@student.ethz.ch)
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%                  TO-DO LIST                     %%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% - Add Ehrenfest's Theorem
+% - 
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+
+
+
+\documentclass[a4paper, 11pt, landscape]{article}
+
+\usepackage[landscape,left=0.5cm,right=0.5cm,top=0.5cm,bottom=1.5cm]{geometry}
+\usepackage{multicol}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{titlesec}
+\usepackage[utf8]{inputenc}
+
+\pagenumbering{arabic}
+
+% For Header and Footer
+\usepackage{fancyhdr}
+
+\pagestyle{fancy}
+\setlength{\headheight}{14pt}
+\lfoot{Intro QM - FS2020}
+\cfoot{\thepage}
+\rfoot{\copyright\, A. Schiller - Edited: TA Team FS2020}
+
+% Avoid indentation
+\setlength\parindent{0pt}
+
+\newenvironment{rcases}{%
+  \left.\renewcommand*\lbrace.%
+  \begin{cases}}%
+{\end{cases}\right\rbrace}
+
+\newenvironment{rlcases}{%
+  \left\lbrace\renewcommand*\lbrace.%
+  \begin{cases}}%
+{\end{cases}\right\rbrace}
+
+\newenvironment{ncases}{%
+  \renewcommand*\lbrace.%
+  \begin{cases}}%
+{\end{cases}}
+
+\begin{document}
+
+\flushleft
+\parindent0pt
+\columnseprule0.4pt
+\columnsep0.3cm
+\begin{multicols}{3}
+
+{\large \bf 1. The Wave Function}\\
+\hfill\\
+{\bf Time dependent Schr\"odinger equation (TDSE)}\\
+$ i \hbar \frac{\partial \Psi}{\partial t} = \frac{- \hbar^2}{2 m} \frac{\partial^2 \Psi}{\partial x^2} + V(x,t) \Psi $\\
+$\Psi$ provides statistical information about particle:\\
+$ \int_a^b \Psi^*(x,t) \Psi(x,t) dx = \int_a^b |\Psi(x,t)|^2 dx = $ Probability of finding the particle between a and b at time t\\
+\hfill\\
+If $ \int_{-\infty}^\infty |\Psi_{\text{bad}}|^2 dx=0 $ or $ \infty \Rightarrow $ No valid solution!\\
+Otherwise {\bf normalize}: Find $ C \in \mathbb{C} $ such that\\
+$ \int_{-\infty}^\infty |C \cdot \Psi_{\text{good}}|^2 dx = \int_{-\infty}^\infty |\Psi|^2 dx = 1 $\\
+$\Psi$ normalized for $t=0 \Rightarrow \Psi$ stays normalized for all $t$\\
+\hfill\\
+{\bf Operators:} $ \hat{Q} $ can be expressed as function of $ \hat{x} $ and $ \hat{p} $\\
+$ \hat{x} = x $ \hspace{10pt} and \hspace{10pt} $ \hat{p}= - i \hbar \frac{\partial}{\partial x} = \frac{\hbar}{i} \frac{\partial}{\partial x} $\\
+{\bf Expectation value:} $ \langle \hat{Q} \rangle = \int_{-\infty}^\infty \Psi^* \hat{Q} \Psi dx $\\
+{\bf Standard deviation:} $ \sigma_{Q} = \sqrt{\langle \hat{Q}^2 \rangle - \langle \hat{Q} \rangle ^2} $\\
+\hfill\\
+{\bf De Broglie relation:} $p = h/\lambda = 2\pi\hbar/\lambda$\\
+{\bf Heisenberg uncertainty principle:} $\sigma_x \sigma_p \geq \hbar/2$\\
+\hfill\\
+{\large \bf 2. Time independent Schr\"odinger eqn. }\\
+$ \hat{H} \psi = E \psi $ \hspace{20pt} with $ \hat{H} = \frac{- \hbar^2}{2 m} \frac{d^2}{d x^2} + V(x) $\\
+{\bf Stationary states:} $ \Psi = \psi \cdot exp[- i \frac{E t}{\hbar}] $ because $ |\Psi|^2=|\psi|^2 $ independent of time!\\
+{\bf TDSE solution} is a linear combination of separable solutions: $ \Psi(x,t) = \sum_{n=1}^\infty c_n \psi_n exp[- i \frac{E_n t}{\hbar}] $\\
+To determine the {\bf coefficients} $c_n$ we normally use $ \Psi(x,0) = \sum_{n=1}^\infty c_n \psi_n(x) $\\
+$ |c_n|^2 = $ probability of measuring $ E_n $\\
+\hfill\\
+{\bf Commutator}\\
+$ [\hat{A},\hat{B}] \equiv \hat{A} \hat{B} - \hat{B} \hat{A} $ \hspace{20pt} e.g. $ [\hat{x},\hat{p}] = i \hbar $\\
+\hfill\\
+{\bf Motion of free particle}\\
+$ V(x) \equiv 0 $\\
+$ \Psi(x,t) = \frac{1}{\sqrt{2 \pi}} \int_{-\infty}^\infty g(k) exp[ i (k x - \frac{\hbar k^2}{2 m} t ) ] dk $\\
+Shape function $ g(k) = \frac{1}{\sqrt{2 \pi}} \int_{-\infty}^\infty \Psi(x,0) exp[ - i k x] dx $\\
+with $ k = \sqrt{\frac{2 m E}{\hbar}} = \frac{p}{\hbar} $\\
+
+\vfill\columnbreak
+
+{\bf Motion of confined particle (square well)}\\
+$ V(x) \equiv \begin{cases}
+0 & \text{ if } 0 \le x \le a\\
+\infty & \text{anywhere else}
+\end{cases} $\\
+For physical solutions $ k_n = \frac{n \pi}{a} \text{ with } n = 1,2,3,... $\\
+$ \psi_n(x) = \sqrt{\frac{2}{a}} sin(\frac{n \pi}{a} x ) $\\
+$ E_n = \frac{\hbar^2 k_n^2}{2 m} = \frac{n^2 \pi^2 \hbar^2}{2 m a^2} $\\
+Solutions are {\bf orthogonal}: $ \int \psi_m^*(x) \psi_n(x) dx = \delta_{m n} = \begin{cases}
+0 & \text{ if } m \ne n\\
+1 & \text{ if } m = n
+\end{cases} $\\
+Solutions are {\bf complete}: any $ f(x) = \sum_{n=1}^\infty c_n \psi_n(x) $\\
+Stationary states: $ \Psi_n(x,t) = \psi_n(x) exp[- i \frac{E_n t}{\hbar}] $\\
+General solutions: $ \Psi(x,t) = \sum_{n=1}^\infty c_n \Psi_n(x,t) $\\
+With coefficients: $ c_n = \int \psi_n^*(x) \Psi(x,0) dx $\\
+$ \langle \hat{H} \rangle = \sum_{n=1}^\infty |c_n|^2 E_n $ \hspace{20pt} $ \sum_{n=1}^\infty |c_n|^2 = 1 $\\
+\hfill\\
+{\bf Harmonic oscillator}\\
+$ \hat{H} = \frac{\hat{p}^2}{2 m} + \frac{1}{2} m \omega^2 x^2 = \frac{- \hbar^2}{2 m} \frac{d^2}{d x^2} + \frac{1}{2} m \omega^2 x^2 $\\
+Raising operator: $ \hat{a}_+ \equiv \frac{1}{\sqrt{2 \hbar m \omega}} ( - i \hat{p} + m \omega \hat{x} ) $\\
+Lowering operator: $ \hat{a}_- \equiv \frac{1}{\sqrt{2 \hbar m \omega}} ( + i \hat{p} + m \omega \hat{x} ) $\\
+With $ [ \hat{a}_- , \hat{a}_+ ] = 1 $\\
+$ \hat{H} = \hbar \omega ( \hat{a}_- \hat{a}_+ - \frac{1}{2} ) = \hbar \omega ( \hat{a}_+ \hat{a}_- + \frac{1}{2} ) $\\
+$ \hat{H} ( \hat{a}_\pm \psi_n ) = ( E \pm \hbar \omega ) \hat{a}_\pm \psi_n $\\
+Find $ \psi_0 $ by solving $ \hat{a}_- \psi_0 = 0 $\\
+(Use separations of variables, integrate and normalize)\\
+$ \psi_0 = (\frac{m \omega}{\pi \hbar})^{1/4} exp[\frac{- m \omega}{2 \hbar} x^2 ] $\\
+$ \psi_n = A_n (\hat{a}_+)^n \psi_0 $ \hspace{20pt} $ E_n = (n + \frac{1}{2}) \hbar \omega $\\
+$ A_n = \frac{1}{\sqrt{n!}} $ (Normalization constant)\\
+\begin{center}
+\includegraphics[width=8cm]{Harmonic_oscillator}
+\end{center}
+
+\vfill\columnbreak
+
+{\bf Finite potentials}\\
+$ E > V( \pm \infty ) \Rightarrow $ "scattering states"\\
+$ E < V( \pm \infty ) \Rightarrow $ "bound states"\\
+Waves with $ E > V_0 $ are transmitted {\bf and} reflected.\\
+Waves with $ E < V_0 $ can be in bound states or can penetrate into barriers.\\
+$ E < \min(V) \Rightarrow $ no physical solutions.\\
+{\bf Tunneling through finite potential barrier}\\
+Probability that particle will be transmitted:\\
+$ T = \frac{1}{1+(e^{2 K a}-e^{-2 K a})^2 \frac{V_0^2}{16 E (V_0 - E)}} $\\
+with $ K \equiv \frac{\sqrt{2 m (V_0 - E)}}{\hbar} $ and $ a = $ half barrier width\\
+For high and wide barries ($ K a \gg 1 $): $ T = \frac{16 E (V_0 - E)}{V_0^2} e^{-4 K a} $\\
+\hfill\\
+{\large \bf 3. Formalism }\\
+\hfill\\
+{\bf Dirac notation}\\
+If $ \int |\Psi|^2 d^3 \vec{r} = 1 $ (square integrable and normalized), $ \Psi $~lives in a vector space known as {\bf Hilbert space}, where $ \Psi $ can also be represented by a vector:\\
+$ \Psi = \sum_n c_n \Psi_n \Rightarrow | \Psi \rangle = \begin{pmatrix} c_1\\c_2\\\vdots\\c_n \end{pmatrix} $\\
+$ \Psi^* = \sum_n c_n \Psi_n^* \Rightarrow \langle \Psi | = \begin{pmatrix} c_1^* & c_2^* & \hdots & c_n^* \end{pmatrix} $\\
+$ \langle f | g \rangle \equiv \int f^* g \text{ } d^3 \vec{r} $\\
+A set of functions $ f_n $\\ \hspace{20pt} is $ \begin{cases}
+\text{orthonormal} & \text{if } \langle f_m | f_n \rangle = \delta_{m n}\\
+\text{complete} & \text{if } F(\vec{r}) = \sum_{n=1}^\infty c_n f_n(\vec{r}) \text{ } \forall F(\vec{r})\\
+ & \text{then } c_n = \langle f_n | F \rangle
+\end{cases} $\\
+\hfill\\
+{\bf Hermitian operators}\\
+Observables are represented by an operator $ \hat{Q} $.
+$ \langle \hat{Q} \rangle \equiv \int \Psi^* \hat{Q} \Psi \text{ } d^3 \vec{r} = \langle \Psi | \hat{Q} \Psi \rangle $\\
+Expectation value has to be real $ \Rightarrow \langle \Psi | \hat{Q} \Psi \rangle = \langle \hat{Q} \Psi | \Psi \rangle \text{ } \forall \Psi $\\
+$ \hat{Q} $ that satisfies this property is known as Hermitian.\\
+Hermitian $ \hat{Q} $s are linear: $ \hat{Q} [a f + b g] = a \hat{Q} f + b \hat{Q} g $\\
+
+\end{multicols}
+\pagebreak
+\begin{multicols}{3}
+
+{\bf Measuring}\\
+If $ \Psi $ satisfies eigenvalue equation $ \hat{Q} \Psi = q \Psi $, every measurement of $ \hat{Q} $ will yield the same $ q $.\\
+Such states are known as {\bf determinate states}.\\
+The set of $ q $ for $ \hat{Q} $ is called the {\bf spectrum}.\\
+\hfill\\
+If two or more $ \Psi $ share the same eigenvalue $ q $, they are called {\bf degenerate states}.\\
+\hfill\\
+If $ \Psi $ is not an eigenfunction of $ \hat{Q} $, a measurement will yield one eigenvalue $ q_n $ with probability $ |c_n|^2 $.\\
+\hfill\\
+Eigenfcns. with different eigenvalues are orthogonal.\\
+Eigenfcns. of Hermitian operators form a complete set.\\
+\hfill\\
+{\bf Continuous eigenfunctions}\\
+e.g. position: $ \hat{x} g_{x\prime} = x\prime g_{x\prime} $\\
+and momentum: $ \hat{p} f_p (x) = p f_p (x) $\\
+% \hfill\\
+
+\vfill\columnbreak
+
+{\bf Dirac Delta Function} $ \delta(x) = \begin{cases}
+0 & \text{ if } x \ne 0\\
+\infty & \text{ if } x = 0
+\end{cases} \text{ with } \int_{-\infty}^\infty \delta(x) dx = 1 $\\
+$ \Rightarrow \int_{-\infty}^\infty f(x) \delta(x-a) dx = f(a) $,\\
+\hfill\\
+$ \Rightarrow g_{x\prime} = \delta(x-x\prime) $ \hspace{10pt} and \hspace{10pt} $ f_p (x) = \frac{1}{\sqrt{2 \pi \hbar}} exp[\frac{i p x}{\hbar}] $\\
+Note: $ g_{x\prime} $ and $ f_p(x) $ are not in Hilbert space!\\
+But eigenfunctions form a complete set and fulfill\\
+{\bf Dirac orthonormality}: $ \langle g_{x\prime} | g_{x\prime\prime} \rangle = \delta(x\prime\prime - x\prime) $\\
+$ \langle f_{p\prime} | f_{p\prime\prime} \rangle = \frac{1}{2 \pi \hbar} \int_{-\infty}^\infty exp[ i (p\prime\prime - p\prime) \frac{x}{\hbar}] dx = \delta(p\prime\prime - p\prime) $\\
+\hfill\\
+{\bf Compatible observables}\\
+Two observables can be precisely determined at the same time, if and only if $ [ \hat{A}, \hat{B} ] = 0 $\\
+If $ [ \hat{A}, \hat{B} ] = 0 $, $\hat{A}$ and $\hat{B}$ share the same eigenfunctions.\\
+{\bf Incompatible observables} $ [ \hat{A}, \hat{B} ] \ne 0 $\\
+Start in $ \Psi_{\text{general}} = \sum_n c_{n,A} | \Psi_{n,A} \rangle $\\
+Measure $\hat{A} \Rightarrow $ one value $a_n$ with probability $|c_{n,A}|^2$\\
+Further measurements give same $a_n$.\\
+Now measure $\hat{B}$ on this $ \Psi_{n,A} = \sum_m c_{m,B} | \Psi_{m,B} \rangle $.\\
+$\Rightarrow$ one value $b_m$ with probability $|c_{m,B}|^2$\\
+
+% \vfill\columnbreak
+
+\hfill\\
+{\bf Uncertainty principle}\\
+$ \sigma_A^2 \sigma_B^2 \ge (\frac{1}{2 i} \langle [ \hat{A},\hat{B} ] \rangle )^2 $\\
+e.g. $ \sigma_x \sigma_p \ge \frac{\hbar}{2} $\\
+\hfill\\
+{\bf Energy-time uncertainty principle}\\
+$ \Delta t \Delta E \ge \frac{\hbar}{2} $ with $ \Delta E \equiv \sigma_{\hat{H}} $ and $ \Delta t \equiv \underbrace{\frac{\sigma_{\hat{Q}}}{|\frac{d \langle \hat{Q} \rangle }{d t}|}} $\\
+time it takes $ \langle \hat{Q} \rangle $ to change by one standard deviation\\
+\hfill\\
+% {\bf Schr\"odinger equation in 3D}\\
+% $ \hat{\vec{p}} = \sqrt{\hat{p_x}^2 + \hat{p_y}^2 + \hat{p_z}^2} = \frac{\hbar}{i} [\vec{u_x} \frac{\partial}{\partial x} + \vec{u_y} \frac{\partial}{\partial y} + \vec{u_z} \frac{\partial}{\partial z} ] = \frac{\hbar}{i} \vec{\nabla} $\\
+% $ \hat{H} \equiv \frac{1}{2 m} \hat{\vec{p}}^2 + \hat{V} (\vec{r}) = \frac{- \hbar^2}{2 m} \hat{\nabla^2} + \hat{V} (\vec{r}) $\\
+% T.D.S.E.: $ i \hbar \frac{\partial \Psi}{\partial t} = \frac{- \hbar^2}{2 m} \hat{\nabla}^2 \Psi + \hat{V} \Psi $\\
+% If $ \hat{V} $ is time independent $ \Rightarrow \Psi_n (\vec{r},t) = \psi_n (\vec{r}) exp[- i \frac{E_n t}{\hbar}] $\\
+% T.I.S.E.: $ \frac{- \hbar^2}{2 m} \hat{\nabla}^2 \psi_n + \hat{V} \psi_n = E_n \psi_n $\\
+% \hfill\\
+% {\bf Spherical coordinates}\\
+% $ \hat{\nabla}^2 = \frac{1}{r^2} \frac{\partial}{\partial r} (r^2 \frac{\partial}{\partial r} ) + \frac{1}{r^2 sin(\theta)} \frac{\partial}{\partial \theta} ( sin(\theta) \frac{\partial}{\partial \theta} ) + \frac{1}{r^2 sin^2(\theta)} ( \frac{\partial^2}{\partial \phi^2} ) $\\
+% Volume element $ d^3 \vec{r} = r^2 sin(\theta) dr d\theta d\phi $\\
+% Separable solutions: $ \Psi(r,\theta,\phi) = R(r) \Theta(\theta) \Phi(\phi) $\\
+% $ \frac{1}{\Theta} [sin(\theta) \frac{d}{d \theta} (sin(\theta) \frac{d \Theta}{d \theta} )] + \ell (\ell+1) sin^2(\theta) = m_\ell^2 $\\
+% $ \Rightarrow \Theta(\theta) = A P_\ell^{m_\ell} (cos(\theta)) $\\
+% \hspace{20pt}where $ P_\ell^{m_\ell} $ is the associated Legendre function\\
+% $ \frac{- 1}{\Phi} \frac{d^2 \Phi}{d \phi^2} = m_\ell^2 $\\
+% $ \Rightarrow \Phi(\phi) = exp[i m_\ell \phi] $\\
+% $ \Rightarrow $ Angular solutions are {\bf spherical harmonics}:\\
+% $ Y_\ell^{m_\ell} (\theta,\phi) = \epsilon \sqrt{\frac{(2 \ell + 1)}{4 \pi} \frac{(\ell - |m_\ell|)!}{(\ell + |m_\ell|)!}} exp[i m_\ell \phi) P_\ell^{m_\ell} (cos(\theta)) $\\
+% where $ \epsilon \equiv \begin{cases}
+% (-1)^{m_\ell} & \text{ for } m_\ell \ge 0\\
+% 1 & \text{ for } m_\ell \le 0
+% \end{cases} $\\
+% Physical solutions for $ \ell = 0,1,2,\hdots $ and $ |m_\ell| \le \ell $\\
+% $ \frac{1}{R} \frac{d}{d R} (r^2 \frac{d R}{d r} ) - \frac{2 m r^2}{\hbar^2} [V(r)-E] = \ell (\ell+1) $\\
+% Substitute $ u(r) \equiv r R(r) $:\\
+% $ \frac{- \hbar^2}{2 m} \frac{d^2 u}{d r^2} + [V + \frac{\hbar^2}{2 m} \frac{\ell (\ell + 1)}{r^2}] u = E u $\\
+
+% \vfill\columnbreak
+
+% {\bf Hydrogen atom}\\
+% $ V(r) = \frac{-e^2}{4 \pi \varepsilon_0} \frac{1}{r} $\\
+% Bohr radius $ a \equiv \frac{4 \pi \varepsilon_0 \hbar^2}{m e^2} = 0.529 \cdot 10^{-10} \text{m} $\\
+% $ R_{n,\ell} (r) = \sqrt{(\frac{2}{n a})^3 \frac{(n-\ell-1)!}{2 n [(n+\ell)!]^3}} exp[\frac{-r}{n a}] (\frac{2 r}{n a})^\ell \underset{{(n+\ell)-(2 \ell + 1)}}{L^{2 \ell + 1}} (\frac{2 r}{n a}) $\\
+% where $ \underset{q-p}{L^p} (x) $ are the associated Laguerre polynomials.\\
+% $ E_n = \frac{E_1}{n^2} $ \hspace{20pt} where $ E_1 = - [\frac{m}{2 \hbar^2} (\frac{e^2}{4 \pi \varepsilon_0})^2] $\\
+% \hfill\\
+% {\bf Angular momentum}\\
+% $ \hat{L_x} = y \hat{p_z} - z \hat{p_y} $ \hspace{10pt} $ \hat{L_y} = z \hat{p_x} - x \hat{p_z} $ \hspace{10pt} $ \hat{L_z} = x \hat{p_y} - y \hat{p_x} $\\
+% $ [\hat{L_x},\hat{L_y}] = i \hbar \hat{L_z} $ \hspace{10pt} $ [\hat{L_y},\hat{L_z}] = i \hbar \hat{L_x} $ \hspace{10pt} $ [\hat{L_z},\hat{L_x}] = i \hbar \hat{L_y} $\\
+% $ \hat{L}^2 \equiv \hat{L_x}^2 + \hat{L_y}^2 + \hat{L_z}^2 $\\
+% $ [\hat{L}^2,\hat{L_x}] = [\hat{L}^2,\hat{L_y}] = [\hat{L}^2,\hat{L_z}] = 0 $\\
+% $ \hat{L_x} = \frac{\hbar}{i} (- sin(\phi) \frac{\partial}{\partial \theta} - cos(\phi) cot(\theta) \frac{\partial}{\partial \phi}) $\\
+% $ \hat{L_y} = \frac{\hbar}{i} (cos(\phi) \frac{\partial}{\partial \theta} - sin(\phi) cot(\theta) \frac{\partial}{\partial \phi}) $\\
+% $ \hat{L_z } = \frac{\hbar}{i} \frac{\partial}{\partial \phi} $\\
+% $ \hat{L}^2 = - \hbar^2 [\frac{1}{sin(\theta)} \frac{\partial}{\partial \theta} (sin(\theta) \frac{\partial}{\partial \theta} ) + \frac{1}{sin^2(\theta)} \frac{\partial^2}{\partial \phi^2} ] $\\
+% \hfill\\
+% Ladder method with $ \hat{L_\pm} \equiv \hat{L_x} \pm i \hat{L_y} $\\
+% $ \begin{rcases} \hat{L_+} \text{ raises} \\ \hat{L_-} \text{ lowers} \end{rcases} $ the angular momentum by $\hbar$.\\
+% \hfill\\
+% {\bf Result}: $ \hat{L}^2 Y_\ell^{m_\ell} = \hbar^2 \ell (\ell + 1) Y_\ell^{m_\ell} $ \hspace{10pt} $ \hat{L_z} Y_\ell^{m_\ell} = \hbar m_\ell Y_\ell^{m_\ell} $\\
+% where $ Y_\ell^{m_\ell} $ are the spherical harmonics with $ \ell = 0, \frac{1}{2}, 1, \frac{3}{2}, \hdots $ \hspace{10pt} and \hspace{10pt} $ m_\ell = -\ell, -\ell+1, \hdots, \ell-1, \ell $\\
+% \hfill\\
+% Angular momentum vector: $ |\vec{L}| = \sqrt{\hat{L}^2} = \sqrt{\ell (\ell+1)} \hbar $\\
+% Projection along z-axis: $ L_z = m_\ell \hbar $\\
+% \begin{center}
+% \includegraphics[width=6cm]{Angular_momentum}
+% \end{center}
+
+% \end{multicols}
+% \pagebreak
+% \begin{multicols}{3}
+
+% {\bf Spin}\\
+% Particles in Q.M. act {\bf as if} they are spinning on axis, but they {\bf are not}. Each particle in Q.M. has fixed value of s.\\
+% \hfill\\
+% $ \vec{S} $ follows the same rules as $ \vec{L} $:\\
+% $ [\hat{S_x},\hat{S_y}] = i \hbar \hat{S_z} $ \hspace{10pt} $ [\hat{S_y},\hat{S_z}] = i \hbar \hat{S_x} $ \hspace{10pt} $ [\hat{S_z},\hat{S_x}] = i \hbar \hat{S_y} $\\
+% $ \hat{S}^2 Y_s^{m_s} = \hbar^2 s (s+1) Y_s^{m_s} $ \hspace{20pt} $ \hat{S_z} Y_s^{m_s} = \hbar m_s Y_s^{m_s} $\\
+% $ s = 0,\frac{1}{2},1,\frac{3}{2},\hdots $ \hspace{20pt} $ m_s = -s,-s+1,\hdots,s-1,s $\\
+% \hfill\\
+% {\bf Fermions} $\equiv$ Q.M. particles with $ \frac{1}{2} $-integer spin\\
+% \hspace{10pt}e.g. electrons ($ s = \frac{1}{2} $), protons, neutrons\\
+% {\bf Bosons} $\equiv$ Q.M. particles with integer spin\\
+% \hspace{10pt}e.g. photons ($ s = 1 $), gravitons\\
+% \hfill\\
+% {\bf Electron}\\
+% $ s = \frac{1}{2} \Rightarrow m_s = \pm \frac{1}{2} \Rightarrow $ 2 eigenstates $ Y_{\frac{1}{2}}^{+\frac{1}{2}} $ and $ Y_{\frac{1}{2}}^{-\frac{1}{2}} $\\
+% \hfill\\
+% {\bf Ket notation}\\
+% $ Y_s^{m_s} \rightarrow | s,m_s \rangle $\\
+% $ Y_{\frac{1}{2}}^{+\frac{1}{2}} \rightarrow \left| \frac{1}{2},+\frac{1}{2} \right\rangle \equiv \left| \uparrow \right\rangle \rightarrow \begin{pmatrix} 1 \\ 0 \end{pmatrix} $ "spin up"\\
+% $ Y_{\frac{1}{2}}^{-\frac{1}{2}} \rightarrow \left| \frac{1}{2},-\frac{1}{2} \right\rangle \equiv \left| \downarrow \right\rangle \rightarrow \begin{pmatrix} 0 \\ 1 \end{pmatrix} $ "spin down"\\
+% $ \hat{S}^2 \rightarrow \frac{3}{4} \hbar^2 \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} $ \hspace{15pt} $ \hat{S_z} \rightarrow \frac{\hbar}{2} \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix} $\\
+% $ \hat{S_x} \rightarrow \frac{\hbar}{2} \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} $ \hspace{25pt} $ \hat{S_y} \rightarrow \frac{\hbar}{2} \begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix} $\\
+% General state $ | \chi \rangle \rightarrow \begin{pmatrix} a \\ b \end{pmatrix} = a \begin{pmatrix} 1 \\ 0 \end{pmatrix} + b \begin{pmatrix} 0 \\ 1 \end{pmatrix} $\\
+% Probability of measuring $ \begin{cases} \uparrow \text{ is } |a|^2 \text{.} \\ \downarrow \text{ is } |b|^2 \text{.} \end{cases} $\\
+% $ \hat{S_+} \rightarrow \hbar \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} $ \hspace{25pt} $ \hat{S_-} \rightarrow \hbar \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix} $\\
+% \hfill\\
+% {\bf Two-particle systems}\\
+% $ \Psi = \Psi (\vec{r_1},\vec{r_2},t) $\\
+% $ \hat{H} = \underbrace{\frac{-\hbar^2}{2 m_1} \hat{\nabla_1}^2}_{\text{k.e. of particle 1}} - \underbrace{\frac{-\hbar^2}{2 m_2} \hat{\nabla_2}^2}_{\text{k.e. of particle 2}} + \underbrace{\hat{V} (\vec{r_1},\vec{r_2},t)}_{interaction} $
+
+% \vfill\columnbreak
+
+% $ |\Psi (\vec{r_1},\vec{r_2},t)|^2 d^3 \vec{r_1} d^3 \vec{r_2} \rightarrow $ probability that particle 1 is in volume $ d^3 \vec{r_1} $ {\bf and} particle 2 is in volume $ d^3 \vec{r_2} $\\
+% \hfill\\
+% Center of mass motion: $ \vec{R} \equiv \frac{m_1 \vec{r_1} + m_2 \vec{r_2}}{m_1 + m_2} $ \hspace{5pt} $ M \equiv m_1 + m_2 $\\
+% Relative motion: \hspace{28pt} $ \vec{r} \equiv \vec{r_1} - \vec{r_2} $ \hspace{22pt} $ m_r \equiv \frac{m_1 m_2}{m_1 + m_2} $\\
+% $ \Rightarrow \psi (\vec{r_1},\vec{r_2}) = \psi_R(\vec{R}) \cdot \psi_r(\vec{r}) $ (only in 2-particle system!)\\
+% \hfill\\
+% {\bf Atoms} ($ Z \equiv $ atomic number)\\
+% $ \hat{H} = \sum_{j=1}^Z \underset{\text{same as hydrogen atom}}{ \left\{ \underset{\text{ }}{\frac{- \hbar^2}{2 m}} \hat{\nabla_j}^2 - \frac{1}{4 \pi \varepsilon_0} \frac{Z e^2}{r_j} \right\} } \underset{\text{interaction between electrons}}{ + \frac{1}{2} ( \frac{1}{4 \pi \varepsilon_0} ) \underset{j \ne k}{\sum_{k=1}^Z} \frac{e^2}{|\vec{r_j}-\vec{r_k}|}} $\\
+% \hfill\\
+% First approach: Ignore interaction between electrons\\
+% $ \Rightarrow $ electrons are in single particle states $ \psi_{n \ell m_\ell m_s} $\\
+% \hfill\\
+% Because particles are indistinguishable, solution is a linear combination of\\
+% $ \begin{cases} \psi_+(\vec{r_1},\vec{r_2}) = C [\psi_a(\vec{r_1}) \psi_b(\vec{r_2}) \text{ \bf + } \psi_b(\vec{r_1}) \psi_a(\vec{r_2})] \\  \psi_-(\vec{r_1},\vec{r_2}) = C [\psi_a(\vec{r_1}) \psi_b(\vec{r_2}) \text{ \bf -- } \psi_b(\vec{r_1}) \psi_a(\vec{r_2})] \end{cases} $\\
+% \hfill\\
+% {\bf Symmetry / exchange operator}\\
+% $ \hat{P} f(\vec{r_1},\vec{r_2}) = f(\vec{r_2},\vec{r_1}) $ \hspace{20pt} $ [\hat{P},\hat{H}] = 0 $\\
+% $ \hat{P} $ and $ \hat{H} $ share the same eigenfunctions $ \psi_+ $ or $ \psi_- $.\\
+% The eigenvalues for $ \hat{P} $ are $ \pm 1 $.
+% $ \psi_\pm \text{ is} \begin{rlcases} \text{ symmetric (} +1 \text{)}\\ \text{ antisymmetric (} -1 \text{)} \end{rlcases}\begin{ncases} \text{with respect to} \\ \text{exchange of particles.} \end{ncases} $\\
+% \hfill\\
+% Symmetry of spin:\\
+% $ \begin{rcases} \uparrow \uparrow \\ \downarrow \downarrow \\ \frac{1}{\sqrt{2}} (\uparrow \downarrow + \downarrow \uparrow) \end{rcases} \text{ symmetric } \rightarrow \text{ triplet} $\\
+% $ \begin{rcases} \frac{1}{\sqrt{2}} (\uparrow \downarrow - \downarrow \uparrow) \end{rcases} \text{ antisymmetric } \rightarrow \text{ singlet} $\\
+% \hfill\\
+% {\bf Axiom}: The symmetry of the overall~wavefunction~$ = \psi(r) \chi(s) $ $ \text{for identical } \begin{rlcases} \text{ bosons} \\ \text{ fermions} \end{rlcases} \text{ is } \begin{rlcases} \text{ symmetric} \\ \text{ antisymmetric} \end{rlcases} $ with respect to exchange of any two particles.\\
+% \hfill\\
+% For electron (fermion): $ \underbrace{\psi_+ (\text{singlet})}_{\text{ground state}} $ or $ \psi_- (\text{triplet}) $\\
+
+% \vfill\columnbreak
+
+% {\bf Pauli exclusion principle}\\
+% Two fermions can not occupy the same Q.M. state (all quantum numbers are the same), because then $ \psi_+ (\text{singlet}) = 0 $ and $ \psi_- (\text{triplet}) = 0 $.\\
+% \hfill\\
+% {\bf Quantum numbers}\\
+% $ n $ - principal q.n. \hspace{10pt} $ n = 1,2,3,4,\dots $\\
+% \hspace{20pt} "shell" of the electron orbital $(K,L,M,N,\dots$)\\
+% $ \ell $ - azimuthal q.n. \hspace{10pt} $ \ell = 0,1,2,\dots,n-1 $\\
+% \hspace{20pt} "subshell" (or shape) of orbital ($s,p,d,f,\dots$)\\
+% $ m_\ell $ - magnetic q.n. \hspace{10pt} $ m_\ell = -\ell,-\ell+1,\dots,\ell-1,\ell $\\
+% \hspace{20pt} orientation of orbital ($p_x,p_y,p_z$)\\
+% $ m_s $ - spin q.n. \hspace{10pt} $ m_s = \pm \frac{1}{2} $\\
+% \hspace{20pt} spin of electron\\
+% \hfill\\
+% {\bf Order to fill shells and subshells}\\
+% \begin{minipage}[2]{4.2cm}
+% \includegraphics[width=4cm]{Shells}
+% \end{minipage}
+% \begin{minipage}[2]{5cm}
+% $Ar \rightarrow Z = 18\\ \rightarrow 1s^2 2s^2 2p^6 3s^2 3p^6 $\\
+% \hfill\\
+% $Fe \rightarrow Z = 26\\ \rightarrow [Ar] 4^2 3d^6 $\\
+% \end{minipage}
+% \hfill\\
+% \hfill\\
+% {\bf Combine angular momenta}\\
+% Combine $j_1$ and $j_2$:\\
+% $ j = (j_1+j_2),(j_1+j_2-1),(j_1+j_2-2),\dots,|j_1-j_2| $\\
+% $ L \equiv \text{ total orbital angular momentum} $\\
+% $ S \equiv \text{ total spin angular momentum} $\\
+% $ J \equiv \text{ total angular momentum, combines } L \text{ and } S $\\
+% \hfill\\
+% For every filled subshell ($ n s^2,n p^6,n d^10,\dots $):\\
+% $ L = S = 0 \Rightarrow J=0 $\\
+% \hfill\\
+% States are typically labeled by {\bf term symbols}:\\
+% $ ^{2s + 1} L_J $ \hspace{20pt} so for $ L=2, S=0, J=2 \Rightarrow $ $ ^1 D_2 $\\
+
+% \end{multicols}
+% \pagebreak
+% \begin{multicols}{3}
+
+% {\bf Solids}\\
+% \hfill\\
+% {\bf Free electron model (conducting materials)}\\
+% In solid of size $ l_x \times l_y \times l_z $: Sea of electrons ($ V = 0 $)\\
+% Outside of solid: $ V = \infty $\\
+% \hfill\\
+% $ E_{n_x,n_y,n_z} = \frac{\hbar^2 \pi^2}{2 m} \left( \frac{n_x^2}{l_x^2} + \frac{n_y^2}{l_y^2} + \frac{n_z^2}{l_z^2} \right) $\\
+% $ \psi_{n_x,n_y,n_z} = \sqrt{\frac{8}{l_x l_y l_z}} sin \left(\frac{n_x \pi}{l_x} x \right) sin \left(\frac{n_y \pi}{l_y} y \right) sin \left(\frac{n_z \pi}{l_z} z \right)$\\
+% with $ n_x,n_y,n_z = 1,2,3,\dots $ indices (quantum numbers)\\
+% Energy spacing between states $ \Delta E \simeq 1 \times 10^{-6} \text{eV} $\\
+% \hfill\\
+% {\bf k-space}\\
+% $ k_x = n_x \frac{\pi}{l_x} $ \hspace{10pt} $ k_y = n_y \frac{\pi}{l_y} $ \hspace{10pt} $ k_z = n_z \frac{\pi}{l_z} $\\
+% Each solution occupies $ \frac{\pi^3}{l_x l_y l_z} = \frac{\pi^3}{V} $ of k-space.\\
+% $ \Rightarrow E_{n_x,n_y,n_z} = \frac{\hbar^2 k^2}{2 m} $ with $ k^2 = k_x^2 + k_y^2 + k_z^2 $\\
+% Highest occupied level is called {\bf Fermi level} ($ k_F $)\\
+% $ k_F = \left( \frac{3 \pi^2 N_q}{V} \right)^\frac{1}{3} \Rightarrow $ {\bf Fermi Energy} $ E_F = \frac{\hbar^2}{2 m} \left( \frac{3 \pi^2 N_q}{V} \right)^\frac{2}{3} $\\
+% Number of states below energy $E$ is $ S(E) = \frac{V}{3 \pi^2} \left( \frac{2 m E}{\hbar^2} \right)^\frac{3}{2} $\\
+% {\bf Density of states} $ D(E) = \frac{d S(E)}{d E} = \frac{V}{2 \pi^2} \left( \frac{2 m}{\hbar^2} \right)^\frac{3}{2} E^\frac{1}{2} $ (The number of electronic states per unit energy)\\
+% \hfill\\
+% $ \Rightarrow $ We can add a little more kinetic energy to make electrons move!\\
+% \hfill\\
+% {\bf Bloch's theorem}\\
+% For $ V(x) = V(x+a) $ (periodic potential) $ \psi(x+a) = e^{i K a} \psi(x) $ with $K$ real and independent of $x$ (may depend on $E$)\\
+% $ \Rightarrow | \psi(x+a) |^2 = | \psi(x) |^2 $ \hspace{10pt} so $ | \psi |^2 $ is periodic\\
+% With boundary condition $ \psi(x) = \psi(N a+x) $\\
+% $ \Rightarrow K = \frac{2 \pi s}{N a} $ with $ s = 0,\pm 1,\pm 2,\dots $\\
+% \hfill\\
+% {\bf Insulators and semicoductors}\\
+% Kronig-Penney:\\
+% \includegraphics[width=7cm]{Kronig_Penney}\\
+
+% \vfill\columnbreak
+
+% {\bf Dirac Comb}\\
+% \includegraphics[width=7cm]{Dirac_comb}\\
+% $ V(x) = \alpha \sum_{j=0}^{N-1} \delta (x-j a) $\\
+% $ \psi(x) = A sin(k x) + B cos(k x) $ \hspace{20pt} $ 0 < x < a $\\
+% with $ k \equiv \frac{\sqrt{2 m E}}{\hbar} $\\
+% \hfill\\
+% $ \Rightarrow \psi(x) = e^{- i K a} [A sin(k (x+a)) + B cos(k (x+a))] $\\
+% \hspace{20pt} for $ -a < x < 0 $\\
+% $ \Rightarrow B = e^{- i K a}[A sin(k a) + B cos(k a)] $\\
+% $ \Rightarrow k A - e^{- i K a}[A cos(k a) - B sin(k a)] = \frac{2 m \alpha}{\hbar^2} B $\\
+% Combined: $ \underbrace{cos(K a)}_{\text{LHS}} = \underbrace{cos(k a) + \frac{m \alpha}{\hbar k} sin(k a)}_{\text{RHS}} $\\
+% \hfill\\
+% LHS must be between $-1$ and $1$. But RHS goes outside this range.\\
+% $ \Rightarrow $ Only certain ranges of $k a$ are allowed.\\
+% $ \Rightarrow $ Only certain ranges of $E$ are allowed!\\
+% \hfill\\
+% Metals have partially filled bands.\\
+% Insulators and semiconductors have a filled band ("valence band") separated from an empty band ("conduction band") by a band gap $E_g$.\\
+% \hfill\\
+% Conduction requires exciting an electron from valence into conduction band. We can do this optically ($h \nu = E_g$) or thermally ($N_i \cdot exp[\frac{-E_g}{k_B T}]$).\\
+% \hfill\\
+% Modern electronics add impurities with one more/less valence electron ("{\bf doping}"):\\
+% $ \eta_{\text{electrons}} = N_d exp[\frac{-E_d}{k_B T}] $\\
+% $ \eta_{\text{electrons}} \equiv $ density of free electrons\\
+% $ N_d \equiv $ concentration of impurities\\
+% if $k_B T >> E_d$, $ \eta_{\text{electrons}} = N_d $\\
+
+% \vfill\columnbreak
+
+% {\bf Approximate methods}\\
+% \hfill\\
+% {\bf Perturbation theory}\\
+% $ \hat{H} = \hat{H}^{(0)} + \lambda \hat{H}' $\\
+% $ E_n^{(1)} = \langle \psi_n^{(0)} | \hat{H}' \psi_n^{(0)} \rangle $\\
+% $ \psi_n^{(1)} = \sum_{m \ne n} \frac{\langle \psi_m^{(0)} | \hat{H}' \psi_n^{(0)} \rangle}{[E_n^{(0)}-E_m^{(0)}]} \psi_m^{(0)} $\\
+% $ E_n^{(2)} = \sum_{m \ne n} \frac{| \langle \psi_m^{(0)} | \hat{H}' \psi_n^{(0)} \rangle |^2}{[E_n^{(0)}-E_m^{(0)}]} $\\
+% \hfill\\
+% {\bf Variational principle}\\
+% $ E_{gs} \le \langle \psi_\text{trial} | \hat{H} \psi_\text{trial} \rangle \equiv \langle \hat{H} \rangle $\\
+% Example: $ \psi_\text{trial} = \left( \frac{\alpha}{\pi} \right)^{\frac{1}{4}} exp[\frac{-\alpha x^2}{2}] $\\
+% $ \Rightarrow $ adjust $\alpha$ to find minimum value of RHS\\
+
+% \end{multicols}
+
+% \pagebreak
+% \begin{multicols}{3}
+
+% {\bf Multiple choice}\\
+% {\bf T} $\Psi(x,t)$ has no direct physical meaning.\\
+% {\bf T} $\Psi(x,t)$ can be both positive and negative.\\
+% {\bf T} The kinetic energy of a wavefunction is related to its curvature.\\
+% {\bf T} When we measure the energy of a quantum harmonic oscillator we always get one of its eigenvalues, $E_n$.\\
+% {\bf T} For a general one-dimensional wavefunction $\psi(x)$, the wavevector $|\psi\rangle$ is infinite-dimensional.\\
+% {\bf F} For a one-dimensional wavefunction $\psi(x)$, the wavevector $| \psi \rangle$ is always one dimensional.\\
+% {\bf F} Given a general wavefunction $\Psi(x,t)$ and two compatible observables, $\hat{A}$ and $\hat{B}$, any measurement of $\hat{B}$ yields the same result as a measurement of $\hat{A}$ and then $\hat{B}$.\\
+% {\bf T} For an ensemble of identically prepared quantum mechanical particles, if $\langle x \rangle = 0$ then $\langle p \rangle = 0$.\\
+% {\bf F} According to the uncertainty principle, if $\sigma_x$ is very large, then the momentum is well determined.\\
+% {\bf F} In quantum mechanics, two wavefunctions are always orthogonal.\\
+% {\bf F} The $\psi_n$'s for the quantum harmonic oscillator go to zero at the classical turning points, that is $\psi_n(x) = 0$ when $V(x) = E_n$, where $V(x)$ is the harmonic potential.\\
+% {\bf T} In quantum mechanics, sometimes the measurement of an observable never yields the expectation value of that observable.\\
+% {\bf T} For a free particle, $[\hat{H},\hat{p}] = 0$.\\
+% {\bf T} The uncertainty principle allows us to measure the position of a quantum mechanical particle exactly.\\
+% {\bf F} If a single particle approaches a potential barrier, its wavefunction is always completely transmitted if it has kinetic energy above the height of the barrier.\\
+% {\bf T} If a single quantum mechanical particle approaches a potential barrier, its wavefunction can be both reflected and transmitted at the same time.\\
+% {\bf T} Stationary states have a probability density that does not change with time.\\
+% {\bf F} The function $exp(k x)$ with $k$ real and positive is in Hilbert space.
+
+% \vfill\columnbreak
+
+% {\bf T} For a single-particle system with a spherically symmetric potential, the eigenfunctions of $\hat{H}$ will involve the spherical harmonics.\\
+% {\bf T} $\hat{L}^2$ and $\hat{L_x}$ are compatible observables.\\
+% {\bf F} For an electron, the value of s can be $\pm \frac{1}{2}$.\\
+% {\bf F} The term symbol for an atomic state with $J=2$, $L=1$, and $S=0$ is $^1 D_1$.\\
+% {\bf T} In quantum mechanics, an electron and proton are always distinguishable.\\
+% {\bf T} For an electron, the general spin state can be represented by the column vector $ \begin{pmatrix} a\\b \end{pmatrix} $.\\
+% {\bf F} The Pauli exclusion principle applies to both fermions and bosons.\\
+% {\bf F} For multielectron atoms, the energy of the single-particle states only depends on $n$.\\
+% {\bf F} It is possible to have the following term symbol for a multielectron atomic state: $^1 D_1$.\\
+% {\bf T} In our mathematical treatment of the hydrogen atom, the potential energy function only affected the radial equation.\\
+% {\bf T} If we know a wavefunction near one atom in a solid, Bloch's theorem allows us to know this wavefunction at the equivalent position near every other atom within the solid.\\
+% {\bf F} Perturbation theory is mostly concerned with the calculations of the ground state energy.\\
+% {\bf F} The variational principle allow one to minimize the ground state energy by varying $\hat{H^\prime}$\\
+% {\bf F} Semiconductors have band gaps, but insulators do not.\\
+% {\bf T} In multielectron atoms, the 3p orbitals are lower in energy than the 4s orbitals.\\
+% {\bf F} Bloch's theorem states that the wavefunction in a solid is the same for each atom in the solid.\\
+% {\bf F} For two identical fermions, the spatial component of the overall wavefunction must be antisymmetric with respect to exchange.\\
+% {\bf F} The electron has a spin angular momentum because it is rotating in space.
+
+% \vfill\columnbreak
+
+% \hfill\\
+
+\end{multicols}
+\end{document}
